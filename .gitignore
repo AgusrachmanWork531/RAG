@@ -1,0 +1,77 @@
+# Environment variables and local secrets
+.env
+.env.*
+!.env.example
+!frontend/.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# FastAPI / runtime logs
+*.log
+*.pid
+
+# Local RAG data and generated storage
+storage/*
+!storage/.gitkeep
+docs/*
+!docs/.gitkeep
+
+# SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Frontend dependencies and build output
+node_modules/
+frontend/node_modules/
+.next/
+frontend/.next/
+out/
+frontend/out/
+
+# Frontend local config
+frontend/.env.local
+frontend/.env.*.local
+
+# Next.js / TypeScript / package manager caches
+next-env.d.ts
+.turbo/
+.vercel/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Temporary files
+*.tmp
+README.tmp
+
+# Nested git repo metadata from generated/imported frontend folders
+frontend/.git/
+frontend/.git-backup/

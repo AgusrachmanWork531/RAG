@@ -1,0 +1,32 @@
+# Virtual environment
+venv/
+.venv/
+
+# Cache Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Environment files (rahasia, jangan masuk image)
+.env
+.env.*
+
+# Storage Qdrant (data persisten di host, bukan di image)
+storage/
+
+# File test sementara
+test_retrieve.py
+test_retrieve2.py
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+
+# Prompt (tidak perlu di production)
+prompt/

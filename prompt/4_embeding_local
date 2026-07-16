@@ -1,0 +1,28 @@
+Lanjutkan project Local RAG.
+
+Sekarang buat module embedding lokal menggunakan Ollama embedding model.
+
+Kebutuhan:
+
+1. Buat file `app/rag/embedder.py`.
+2. Gunakan endpoint Ollama: `http://localhost:11434/api/embeddings`.
+3. Model embedding default dari env `OLLAMA_EMBED_MODEL`.
+4. Jika env tidak ada, gunakan `nomic-embed-text`.
+5. Buat function `get_embedding(text: str) -> list[float]`.
+6. Tambahkan validasi jika text kosong.
+7. Tambahkan error handling jika model embedding belum tersedia.
+8. Tambahkan endpoint `/test-embedding` yang menerima text dan mengembalikan panjang vector embedding.
+
+Contoh request:
+
+{
+"text": "Ini adalah contoh dokumen untuk sistem RAG lokal."
+}
+
+Contoh response:
+
+{
+"embedding_dimension": 768
+}
+
+Pastikan semua embedding diproses secara lokal melalui Ollama.

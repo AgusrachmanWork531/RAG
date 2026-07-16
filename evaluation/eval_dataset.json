@@ -1,0 +1,34 @@
+{
+  "description": "Dataset evaluasi sederhana untuk Local RAG System. Gunakan dataset ini untuk manual testing atau automated evaluation.",
+  "version": "1.0.0",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Apa itu lorem ipsum?",
+      "expected_answer_contains": ["lorem ipsum", "teks", "percetakan"],
+      "expected_source": "contoh.txt",
+      "notes": "Pertanyaan dasar untuk verifikasi retrieval berfungsi."
+    },
+    {
+      "id": 2,
+      "question": "Berapa lama refund dapat diajukan?",
+      "expected_answer_contains": ["hari", "refund"],
+      "expected_source": null,
+      "notes": "Pertanyaan yang jawabannya mungkin tidak ada di dokumen — uji fallback."
+    },
+    {
+      "id": 3,
+      "question": "Siapa presiden Indonesia?",
+      "expected_answer_contains": ["tidak ditemukan"],
+      "expected_source": null,
+      "notes": "Pertanyaan yang pasti tidak ada di dokumen — harus trigger fallback answer."
+    }
+  ],
+  "how_to_use": [
+    "1. Jalankan server: bash run.sh",
+    "2. Ingest dokumen: curl -X POST http://localhost:8000/ingest",
+    "3. Untuk setiap question, jalankan: curl -X POST http://localhost:8000/ask -H 'Content-Type: application/json' -d '{\"question\": \"<question>\", \"top_k\": 3}'",
+    "4. Verifikasi bahwa 'answer' mengandung salah satu kata dari 'expected_answer_contains'",
+    "5. Verifikasi field 'confidence' — nilai >= 0.3 berarti retrieval relevan"
+  ]
+}

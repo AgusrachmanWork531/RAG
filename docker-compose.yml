@@ -1,0 +1,55 @@
+services:
+
+  # ─── Service: Qdrant Vector Database ─────────────────────────────────────────
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: rag_qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      # Simpan data Qdrant ke host agar tidak hilang saat container dimatikan
+      - ./storage/qdrant:/qdrant/storage
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6333/readyz"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ─── Service: FastAPI App ─────────────────────────────────────────────────────
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rag_app
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      # App
+      APP_NAME: "Local RAG API"
+
+      # Qdrant — arahkan ke nama service docker, bukan localhost
+      QDRANT_HOST: qdrant
+      QDRANT_PORT: 6333
+      VECTOR_COLLECTION_NAME: local_rag_docs
+
+      # Ollama — berjalan di host machine, akses via host.docker.internal
+      # Di Linux: gunakan 'host-gateway' (lihat extra_hosts di bawah)
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      OLLAMA_LLM_MODEL: qwen2.5:7b
+      OLLAMA_EMBED_MODEL: nomic-embed-text
+
+    volumes:
+      # Mount folder docs dan storage dari host ke container
+      - ./docs:/app/docs
+      - ./storage:/app/storage
+
+    # Diperlukan di Linux agar host.docker.internal bisa diresolvasi
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    depends_on:
+      qdrant:
+        condition: service_healthy
